@@ -1,0 +1,115 @@
+@baseUrl = http://127.0.0.1:8000/api
+@token = 3|nd0wGETs6yaGJdwwftEgX5X5LNX7mKtHiEu47UjY6e2ceea0
+
+### Register
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "password",
+  "password_confirmation": "password",
+  "role": "customer"
+}
+
+### Login
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "password"
+}
+
+### Me
+GET {{baseUrl}}/me
+Authorization: Bearer {{token}}
+
+### Logout
+POST {{baseUrl}}/logout
+Authorization: Bearer {{token}}
+
+### Get Events
+GET {{baseUrl}}/events?search=music&location=Ahmedabad
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Get Event
+GET {{baseUrl}}/events/1
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### Create Event
+POST {{baseUrl}}/events
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Concert",
+  "description": "Music Event",
+  "date": "2026-03-20",
+  "location": "Ahmedabad"
+}
+
+### Update Event
+PUT {{baseUrl}}/events/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Updated Event"
+}
+
+### Delete Event
+DELETE {{baseUrl}}/events/1
+Authorization: Bearer {{token}}
+
+### Create Ticket
+POST {{baseUrl}}/events/1/tickets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "type": "VIP",
+  "price": 500,
+  "quantity": 50
+}
+
+### Update Ticket
+PUT {{baseUrl}}/tickets/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "price": 700
+}
+
+### Delete Ticket
+DELETE {{baseUrl}}/tickets/1
+Authorization: Bearer {{token}}
+
+### Book Ticket
+POST {{baseUrl}}/tickets/1/bookings
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "quantity": 2
+}
+
+### My Bookings
+GET {{baseUrl}}/bookings
+Authorization: Bearer {{token}}
+
+### Cancel Booking
+PUT {{baseUrl}}/bookings/1/cancel
+Authorization: Bearer {{token}}
+
+### Payment
+POST {{baseUrl}}/bookings/1/payment
+Authorization: Bearer {{token}}
+
+### Get Payment
+GET {{baseUrl}}/payments/1
+Authorization: Bearer {{token}}
